@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeklyra: Find customers and jobs faster</title>
+<meta name="description" content="Seeklyra helps you find customers and jobs by category and place, with contact details in one search.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Seeklyra home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 9c5-4 8 4 13 0s8 4 13 0"/><path d="M3 17c5-4 8 4 13 0s8 4 13 0"/><path d="M3 25c5-4 8 4 13 0s8 4 13 0"/></svg>Seeklyra</a>
+  <nav><a href="#results">Find customers</a><a href="#results" data-nav-companies>Find companies</a><a href="#results" data-nav-jobs>Find jobs</a><a href="#pricing">Pricing</a><a href="#account">Account</a><a class="signin" href="#account" id="signinBtn">Sign in</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero wrap">
+  <div class="hero-copy">
+    <h1 id="headline">Find <strong>Customers</strong> Faster and <strong>Smarter</strong></h1>
+    <p class="sub" id="subhead">Search by business type and area. See who to contact and who needs a better website.</p>
+    <div class="mode" role="group" aria-label="Search type"><button type="button" data-mode="leads" aria-pressed="true">Find customers</button><button type="button" data-mode="companies" aria-pressed="false">Find companies</button><button type="button" data-mode="jobs" aria-pressed="false">Find jobs</button></div>
+    <form class="search" id="form" novalidate>
+      <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><div><label for="category" id="categoryLabel">Search</label><input id="category" value="Cafes" placeholder="Cafes, gyms, dentists" autocomplete="off"></div></div>
+      <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><label for="place">Location</label><input id="place" value="Kanpur &amp; Lucknow" placeholder="Select location" autocomplete="off"></div></div>
+      <button class="search-btn" id="go" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+    </form>
+    <p class="error" id="error" role="alert"></p>
+    <a class="how" href="#results"><span class="ic"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 10c5-4 8 4 13 0s8 4 13 0"/><path d="M3 20c5-4 8 4 13 0s8 4 13 0"/></svg></span><span>Start your search<small>How it works &rsaquo;</small></span></a>
+  </div>
+  <div class="hero-photo">
+    <div class="hero-circle">
+    <img id="heroImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Man using Seeklyra on his phone" width="626" height="626" fetchpriority="high" decoding="async">
+    </div>
+    <span class="chip one" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+    <span class="chip two" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+    <div class="stats"><div><b>200</b><span>Results per Pro day</span></div><div><b>3 in 1</b><span>Customers, companies and jobs</span></div></div>
+  </div>
+</div>
+
+<section class="band" id="results"><div class="wrap">
+  <div class="bar">
+    <div><h2>Results</h2><p class="status" id="status" aria-live="polite"></p></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Preview plan">
+        <button type="button" data-plan="free" aria-pressed="true">Free view</button>
+        <button type="button" data-plan="pro" aria-pressed="false">Pro view</button>
+      </div>
+      <button class="btn" id="exportCsv" type="button">Export CSV</button>
+      <button class="btn" id="exportExcel" type="button">Excel 🔒 Pro</button>
+    </div>
+  </div>
+
+  <div class="usage-panel" aria-live="polite">
+    <div class="usage-head"><div><b>Your usage</b><br><span>Remaining limits update as you search and use AI.</span></div><span class="plan-pill" data-usage="plan">Free plan</span></div>
+    <div class="usage-grid">
+      <div class="quota"><small>Search results left today</small><strong data-usage="results">10</strong><em data-usage="results-note">of 10 today</em><div class="meter"><i data-meter="results" style="width:100%"></i></div></div>
+      <div class="quota"><small>AI credits left</small><strong data-usage="ai">3</strong><em data-usage="ai-note">of 3 today</em><div class="meter"><i data-meter="ai" style="width:100%"></i></div></div>
+      <div class="quota"><small>Saved leads</small><strong data-usage="saved">0</strong><em data-usage="saved-note">of 5 on Free</em><div class="meter"><i data-meter="saved" style="width:0%"></i></div></div>
+      <div class="quota"><small>Saved search lists</small><strong data-usage="lists">0</strong><em data-usage="lists-note">of 2 on Free</em><div class="meter"><i data-meter="lists" style="width:0%"></i></div></div>
+      <div class="quota"><small>Job alerts</small><strong data-usage="alerts">0</strong><em data-usage="alerts-note">of 1 on Free</em><div class="meter"><i data-meter="alerts" style="width:0%"></i></div></div>
+    </div>
+    <p class="history-line" id="searchHistory">Search history will appear here.</p>
+  </div>
+
+  <div class="filters" aria-label="Search filters">
+    <div class="filter-field"><label for="priorityFilter">Basic filter · Priority</label><select id="priorityFilter"><option value="all">All priorities</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div>
+    <div class="filter-field locked" data-advanced-filter><label for="websiteFilter">Website availability <span class="lock-tag">🔒 Pro</span></label><select id="websiteFilter" disabled><option value="all">All websites</option><option value="none">No website</option><option value="weak">Weak website</option><option value="basic">Basic website</option></select></div>
+    <div class="filter-field locked" data-advanced-filter><label for="qualityFilter">Lead quality <span class="lock-tag">🔒 Pro</span></label><select id="qualityFilter" disabled><option value="all">All quality scores</option><option value="80">80+ score</option><option value="60">60+ score</option><option value="40">40+ score</option></select></div>
+    <button class="btn" id="saveList" type="button">Save search list</button>
+    <button class="btn" id="jobAlert" type="button">Create job alert</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more">
+    <button class="btn" id="more" type="button">Find more results</button>
+    <p class="note" id="note"></p>
+  </div>
+
+  <div class="ai-panel" id="aiTools">
+    <h3>AI tools</h3>
+    <p>Free includes 3 AI searches a day. Pro unlocks research, pitch, email, follow-up and job-matching tools with 100 AI credits a month.</p>
+    <div class="ai-search">
+      <input id="aiQuery" placeholder="Ask AI about these results, e.g. who needs a website most?">
+      <button class="btn primary" id="aiSearch" type="button">AI Search</button>
+    </div>
+    <div class="ai-tools">
+      <button class="ai-tool locked" type="button" data-ai-tool="research"><b>AI Lead Research 🔒</b><span>Deeper research on a lead or company.</span></button>
+      <button class="ai-tool locked" type="button" data-ai-tool="pitch"><b>Pitch Generator 🔒</b><span>A personal pitch for the first result.</span></button>
+      <button class="ai-tool locked" type="button" data-ai-tool="email"><b>Cold Email Writer 🔒</b><span>A short first email you can edit.</span></button>
+      <button class="ai-tool locked" type="button" data-ai-tool="followup"><b>Follow-Up Generator 🔒</b><span>A polite follow-up message.</span></button>
+      <button class="ai-tool locked" type="button" data-ai-tool="matching"><b>AI Job Matching 🔒</b><span>Match jobs with your saved profile.</span></button>
+    </div>
+    <div class="ai-output" id="aiOutput" hidden></div>
+  </div>
+</div></section>
+
+
+<section class="band" id="account"><div class="wrap">
+  <h2>Your dashboard</h2>
+  <p class="status">Your photo, profile and strength in one place. Complete all 10 parts to reach a green 10/10 profile.</p>
+
+  <div class="dashboard" id="dashboard">
+    <div class="dash-top">
+      <div class="dash-person">
+        <div>
+          <div class="photo-wrap">
+            <div class="photo-ring" id="photoRing"><div class="dash-photo" id="dashPhoto"><span id="dashInitial">S</span></div></div>
+            <button class="photo-edit" id="photoEditBtn" type="button" aria-label="Edit profile photo" title="Edit profile photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+            <input id="pPhoto" type="file" accept="image/*" hidden>
+          </div>
+          <button class="photo-remove" id="photoRemoveBtn" type="button" hidden>Remove photo</button>
+        </div>
+        <div style="min-width:0">
+          <div class="dash-kicker">Seeklyra account</div>
+          <div class="dash-name" id="dashName">Your name</div>
+          <p class="dash-meta" id="dashMeta">Sign in and complete your profile to build your dashboard.</p>
+          <div class="dash-actions">
+            <button class="btn primary" id="dashPhotoBtn" type="button">Add profile photo</button>
+            <a class="btn" href="#profilePanel" style="display:inline-flex;align-items:center;text-decoration:none">Complete profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="strength-card" aria-live="polite">
+        <div class="strength-head">
+          <div>
+            <div class="strength-label">Profile strength</div>
+            <div class="strength-status" id="strengthStatus">Just started</div>
+            <p class="strength-note" id="strengthNote">Add your details below. Your score updates instantly.</p>
+          </div>
+          <div class="strength-score" id="strengthScore">0<small>/10</small></div>
+        </div>
+        <div class="scale" id="strengthScale" role="meter" aria-label="Profile strength" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="scale-ends"><span>0 · Weak</span><span>5 · Growing</span><span>10 · Perfect</span></div>
+      </div>
+    </div>
+
+    <div class="strength-list" id="strengthList" aria-label="Profile completion checklist"></div>
+  </div>
+
+  <div class="account-grid">
+    <div class="panel">
+      <div class="tabs" role="group" aria-label="Account">
+        <button type="button" id="tabSignup" aria-pressed="true">Sign up</button>
+        <button type="button" id="tabLogin" aria-pressed="false">Log in</button>
+      </div>
+      <div id="authBox">
+        <h3 id="authTitle">Create account</h3>
+        <p id="authSub">Save your profile and apply to jobs in one tap.</p>
+        <form id="authForm">
+          <div class="f" id="nameField"><label for="aName">Full name</label><input id="aName" autocomplete="name" placeholder="Your name"></div>
+          <div class="f"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="f"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+          <button class="btn primary" style="width:100%" id="authBtn">Create account</button>
+          <p class="msg" id="authMsg" role="alert"></p>
+        </form>
+      </div>
+      <div id="whoBox" hidden>
+        <div class="who"><span class="avatar" id="avatar">K</span><div><b id="whoName"></b><div class="meta" id="whoEmail"></div></div></div>
+        <button class="btn" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+    <div class="panel" id="profilePanel">
+      <h3>Profile &amp; CV</h3>
+      <p>These details are sent when you press Apply on a job.</p>
+      <form id="profileForm">
+        <div class="two">
+          <div class="f"><label for="pName">Full name</label><input id="pName" placeholder="Your name"></div>
+          <div class="f"><label for="pPhone">Phone / WhatsApp</label><input id="pPhone" type="tel" placeholder="+91 ..."></div>
+        </div>
+        <div class="f"><label for="pEmail">Email</label><input id="pEmail" type="email" placeholder="you@example.com"></div>
+        <div class="f"><label for="pAddress">Full address</label><textarea id="pAddress" placeholder="House / flat, area, city, state, PIN"></textarea></div>
+        <div class="two">
+          <div class="f"><label for="pRole">Job role you want</label><input id="pRole" placeholder="Video editor, designer..."></div>
+          <div class="f"><label for="pExp">Experience</label><select id="pExp"><option>Fresher</option><option>0–1 year</option><option>1–2 years</option><option>2–5 years</option><option>5+ years</option></select></div>
+        </div>
+        <div class="f"><label for="pExpDetails">Experience details</label><textarea id="pExpDetails" placeholder="Where you worked, what you did, freelance or internship experience..."></textarea></div>
+        <div class="f"><label for="pSkills">Skills</label><input id="pSkills" placeholder="Premiere Pro, After Effects, Photoshop..."></div>
+        <div class="two">
+          <div class="f"><label for="pCerts">Certifications</label><textarea id="pCerts" placeholder="Course or certificate names..."></textarea></div>
+          <div class="f"><label for="pLicenses">Licenses</label><textarea id="pLicenses" placeholder="Driving, trade or professional licenses..."></textarea></div>
+        </div>
+        <div class="f"><label for="pLink">Portfolio link</label><input id="pLink" type="url" placeholder="https://..."></div>
+        <div class="f"><label>CV / Resume</label>
+          <label class="upload" for="pCv"><b id="cvTitle">Upload your CV</b><span id="cvSub">PDF or Word, up to 5 MB</span></label>
+          <input id="pCv" type="file" accept=".pdf,.doc,.docx" hidden>
+        </div>
+        <button class="btn primary" style="width:100%">Save profile</button>
+        <p class="msg" id="profileMsg" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <div class="pricing-head">
+    <div><h2>Subscription plans</h2><p>Free users can search customers, companies and jobs with basic limits. Pro unlocks advanced discovery, verified public contacts, decision-maker research, exports and AI tools.</p></div>
+    <div class="pricing-usage"><span data-usage="plan">Free plan</span><span><b data-usage="results">10</b> results left today</span><span><b data-usage="ai">3</b> AI credits left</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-top"><div><h3>Free</h3><p class="plan-sub">Start searching, forever free</p></div></div>
+      <div class="price-line"><div class="price">₹0 <small>/ forever</small></div></div>
+      <div class="feature-group"><h4>Search</h4><ul>
+        <li>Universal Search</li><li>Customer Search</li><li>Company Search</li><li>Job Search</li>
+        <li>Basic Search Filters</li><li><b>10 Search Results Per Day</b></li>
+        <li>Basic Company Information</li><li>Basic Job Information</li>
+      </ul></div>
+      <div class="feature-group"><h4>Workspace</h4><ul>
+        <li>5 Saved Leads</li><li>2 Saved Search Lists</li><li>Search History</li><li>Basic Dashboard</li>
+        <li>AI Search – 3 Queries Per Day</li><li>Limited Email Visibility</li><li>1 Job Alert</li>
+        <li>Restricted CSV Export</li><li>Standard Support</li>
+      </ul></div>
+      <div class="feature-group"><h4>Locked on Free</h4><ul>
+        <li class="locked">Advanced filters and discovery</li>
+        <li class="locked">Verified public business emails</li>
+        <li class="locked">Decision Maker, Founder &amp; CEO Discovery</li>
+        <li class="locked">Lead Quality Scoring and website filter</li>
+        <li class="locked">Bulk CSV and Excel Export</li>
+        <li class="locked">AI pitch, cold email, follow-up and job matching</li>
+        <li class="locked">Unlimited saved leads, lists and job alerts</li>
+      </ul></div>
+      <button class="btn" type="button" data-plan="free" data-jump>Use Free</button>
+    </div>
+
+    <div class="plan pro">
+      <div class="plan-top"><div><h3>Pro</h3><p class="plan-sub">Everything in Free, plus advanced discovery and AI</p></div><span class="launch">Best value</span></div>
+      <div class="price-line"><div class="price">₹499 <small>/ month</small></div></div>
+      <div class="feature-group"><h4>Advanced discovery</h4><ul>
+        <li><b>200 Search Results Per Day</b></li><li>Advanced Search Filters</li>
+        <li>Advanced Customer Discovery</li><li>Advanced Company Discovery</li><li>Advanced Job Discovery</li>
+        <li>Advanced Company Profiles</li><li>Verified Public Business Emails</li><li>Public Contact Information</li>
+        <li>Decision Maker Discovery</li><li>Founder &amp; CEO Discovery</li><li>Advanced Lead Information</li>
+        <li>Lead Quality Scoring</li><li>Website Availability Filter</li><li>Advanced Location Filters</li>
+      </ul></div>
+      <div class="feature-group"><h4>Workspace and exports</h4><ul>
+        <li>Unlimited Saved Leads*</li><li>Unlimited Saved Lists*</li><li>Bulk CSV Export</li><li>Excel Export</li>
+        <li>Unlimited Job Alerts*</li><li>Advanced Dashboard &amp; Analytics</li><li>Priority Support</li>
+      </ul></div>
+      <div class="feature-group"><h4>AI tools</h4><ul>
+        <li>AI Lead Research – 100 Queries Per Month</li><li>AI Company Analysis</li>
+        <li>AI Personalized Pitch Generator</li><li>AI Cold Email Writer</li>
+        <li>AI Follow-Up Generator</li><li>AI Job Matching</li>
+      </ul></div>
+      <button class="btn primary" type="button" data-plan="pro" data-jump>Choose Pro</button>
+    </div>
+  </div>
+  <p class="fair-note">*Unlimited features are subject to fair-use limits. Preview limits run in this browser; at launch, the same plan restrictions must also be enforced on the backend so they cannot be bypassed from the browser. Payment is not connected in this preview.</p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Seeklyra home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 9c5-4 8 4 13 0s8 4 13 0"/><path d="M3 17c5-4 8 4 13 0s8 4 13 0"/><path d="M3 25c5-4 8 4 13 0s8 4 13 0"/></svg>Seeklyra</a>
+        <p class="footer-tagline">Find customers, companies and jobs faster — with genuine public contact details, smart filters and AI tools in one place.</p>
+        <span class="footer-badge"><i></i>Customers · Companies · Jobs</span>
+      </div>
+      <nav class="footer-col" aria-label="Search">
+        <h3>Search</h3>
+        <ul>
+          <li><a href="#results" data-footer-mode="leads">Find customers</a></li>
+          <li><a href="#results" data-footer-mode="companies">Find companies</a></li>
+          <li><a href="#results" data-footer-mode="jobs">Find jobs</a></li>
+          <li><a href="#results">Genuine results</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Product">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#account">Dashboard</a></li>
+          <li><a href="#account">Profile &amp; CV</a></li>
+          <li><a href="#top">How it works</a></li>
+        </ul>
+      </nav>
+      <div class="footer-plan">
+        <strong>Pro at ₹499/month</strong>
+        <p>200 results a day, verified public emails, decision-maker discovery, exports and AI tools.</p>
+        <a href="#pricing">See Pro plan</a>
+      </div>
+    </div>
+    <p class="footer-note">Seeklyra uses genuine public business information. Contact details can change, so please verify them before reaching out. Only contact people who may reasonably expect a business enquiry, and respect opt-outs and applicable privacy and anti-spam rules.</p>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Seeklyra. All rights reserved.</span>
+      <span><a href="#pricing">Free plan</a> &nbsp;·&nbsp; <a href="#pricing">Pro plan</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<div class="auth-pop" id="authPop" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <button class="auth-close" id="popClose" type="button" aria-label="Close">&times;</button>
+    <div class="auth-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 9c5-4 8 4 13 0s8 4 13 0"/><path d="M3 17c5-4 8 4 13 0s8 4 13 0"/><path d="M3 25c5-4 8 4 13 0s8 4 13 0"/></svg>Seeklyra</div>
+    <h2 id="popTitle">Create your account</h2>
+    <p class="auth-sub" id="popSub">Find customers and jobs faster. Save your profile and apply in one tap.</p>
+    <div class="auth-pop-tabs" role="group" aria-label="Sign up or sign in">
+      <button type="button" id="popTabSignup" aria-pressed="true">Sign up</button>
+      <button type="button" id="popTabSignin" aria-pressed="false">Sign in</button>
+    </div>
+    <form id="popForm" novalidate>
+      <div class="f" id="popNameField"><label for="popName">Full name</label><input id="popName" autocomplete="name" placeholder="Your name"></div>
+      <div class="f"><label for="popEmail">Email</label><input id="popEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="f"><label for="popPass">Password</label><input id="popPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <button class="btn primary" style="width:100%" id="popBtn">Create account</button>
+      <p class="msg" id="popMsg" role="alert"></p>
+    </form>
+    <button class="btn auth-skip" id="popSkip" type="button">Continue without signing in</button>
+    <p class="auth-note">You can browse Seeklyra without an account.</p>
+  </div>
+</div>
+
+<script src="assets/js/hero-data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
